@@ -1,85 +1,60 @@
 # AlphaFold3 Reproduction
 
-AlphaFold3 Reproduction is an educational, PyTorch-ready teaching repo for the AlphaFold 3 style inference pipeline.
+This is a from-scratch, educational walkthrough of an AlphaFold 3-style pipeline, written in plain, PyTorch-ready Python. The goal was to actually understand how the pieces fit together — input parsing, featurization, embeddings, a Pairformer-style trunk, a diffusion-style sampler, and mmCIF export — instead of just reading the paper and nodding along.
 
-The project is designed to be readable, runnable, and extensible. The first release is intentionally a demo-functional vertical slice:
+Right now it's a full but intentionally small vertical slice:
 
 ```text
 AF3-style JSON -> biomolecular features -> demo coordinate generator -> mmCIF output
 ```
 
-It does not include AlphaFold 3 model weights and does not claim AlphaFold 3 prediction accuracy. Official AlphaFold 3 weights must be obtained directly from Google DeepMind and used only under their terms.
+One thing to be upfront about: there are no real AlphaFold 3 weights in here, and this won't give you AlphaFold 3-level predictions. If you want the official weights, get them directly from Google DeepMind and follow their terms.
 
-## Why This Exists
+## Why this exists
 
-Most AF3-style projects are either official inference code, production-scale model repos, or educational notebooks. AlphaFold3 Reproduction aims to sit in the middle:
+Most AF3-adjacent projects fall into one of two camps: official, production-grade inference code, or scattered notebooks that explain one piece in isolation. This tries to sit in between — readable enough to actually learn from, structured enough that you could build on it, and honest about what it can't do yet.
 
-- clean enough for students to follow;
-- structured enough for open-source contributors;
-- honest enough about weights, data, and limitations;
-- useful enough to become a real AF3-style research scaffold.
+## What's here
 
-## Current Status
+- an AF3-style JSON parser for protein chains
+- a feature builder for chains, residues, tokens, and atom masks
+- deterministic token and pair embeddings (vocabulary lookup + sinusoidal positional encoding)
+- a tiny, dependency-free Pairformer-style trunk (token-to-pair, triangle, and pair-to-token updates)
+- a tiny diffusion-style coordinate sampler (noise schedule, forward noise, reverse denoising)
+- a deterministic demo coordinate generator
+- a minimal mmCIF writer
+- an end-to-end pipeline chaining all five stages together
+- a runnable demo script and a full test suite
+- five complete tutorial chapters, each with a working exercise and a reference solution
 
-Implemented:
-
-- AF3-style input JSON parser for protein chains.
-- Feature builder for chain, residue, token, and atom masks.
-- Deterministic per-residue token and pair embeddings (vocabulary + sinusoidal positional encoding).
-- A tiny, dependency-free Pairformer-style trunk (token-to-pair, triangle, pair-to-token updates).
-- A tiny diffusion-style coordinate sampler (noise schedule, forward noise, reverse denoising).
-- Deterministic demo coordinate generator.
-- Minimal mmCIF writer.
-- An end-to-end pipeline chaining all five stages together.
-- Runnable demo script and tests.
-- Chapter-based teaching structure with exercises and solutions, all five chapters complete.
-
-Planned:
-
-- Confidence heads.
-- Optional authorized DeepMind weight conversion path.
-- Visual notebooks.
-
-Not implemented:
-
-- AlphaFold 3-quality prediction.
-- Official weight loading.
-- Ligand, DNA, RNA, template, or MSA feature pipelines.
+What's not here yet: confidence heads, an official DeepMind weight-conversion path, and ligand/DNA/RNA/template/MSA feature pipelines. Those are the natural next steps, not oversights.
 
 ## Quickstart
 
-Run the demo from the repo root:
+From the repo root:
 
 ```bash
 python scripts/run_demo.py
 ```
 
-This writes:
-
-```text
-examples/outputs/lysozyme_demo.cif
-```
-
-Run tests:
+That writes `examples/outputs/lysozyme_demo.cif`. To run the tests:
 
 ```bash
 python -m unittest discover tests
 ```
 
-The current demo depends only on the Python standard library.
+Everything here runs on the Python standard library — no torch, no numpy, nothing to install first. The package itself is named `alphafold3_reproduction`.
 
-The Python import package is named `alphafold3_reproduction`.
+## Working through the tutorials
 
-## Working Through The Tutorials
-
-Start here:
+Start with chapter one:
 
 ```bash
 python tutorials/01_feature_extraction/exercise.py
 python scripts/generate_test_results.py 01_feature_extraction
 ```
 
-Chapter progress:
+All five chapters are done:
 
 | Chapter | Topic | Status |
 | --- | --- | --- |
@@ -89,7 +64,9 @@ Chapter progress:
 | 04 | Diffusion | Ready |
 | 05 | Inference and export | Ready |
 
-## Example Input
+Each chapter has its own README with the real walkthrough — this top-level one is just the map.
+
+## Example input
 
 ```json
 {
@@ -108,16 +85,14 @@ Chapter progress:
 }
 ```
 
-## Weight Policy
+## Weight policy
 
-This repository does not distribute model weights.
+No model weights live in this repo, and none ever will. If you want to experiment with official AlphaFold 3 weights, get them directly from Google DeepMind and follow their license. Any future compatibility code here will be an adapter only — it won't ship or redistribute weights itself.
 
-Users who want to experiment with official AlphaFold 3 weights must obtain them directly from Google DeepMind and follow the relevant terms. Any future compatibility code in this repository will be an adapter only; it will not include or redistribute weights.
+## Before you read too much into the output
 
-## Project Roadmap
+Check [docs/model-card.md](docs/model-card.md) and [docs/limitations.md](docs/limitations.md) first. Short version: the pipeline runs end to end, but nothing in it is trained yet.
 
-See [docs/model-card.md](docs/model-card.md) and [docs/limitations.md](docs/limitations.md) before interpreting outputs.
+## Sources and inspiration
 
-## Sources and Inspiration
-
-- Google DeepMind AlphaFold 3 inference pipeline: https://github.com/google-deepmind/alphafold3
+- Google DeepMind's AlphaFold 3 inference pipeline: https://github.com/google-deepmind/alphafold3
