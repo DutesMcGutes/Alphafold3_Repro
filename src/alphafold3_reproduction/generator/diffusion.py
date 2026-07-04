@@ -45,8 +45,8 @@ def denoise_step(
     """Move each atom part of the way from its current position toward the target.
 
     The step fraction grows as sigma shrinks, so the trajectory starts noisy
-    and lands exactly on the target once sigma_next reaches 0 -- the same
-    shape as a deterministic reverse diffusion step.
+    and lands exactly on the target once sigma_next reaches 0. That's the
+    same shape as a deterministic reverse diffusion step.
     """
     if sigma <= 0.0:
         return target

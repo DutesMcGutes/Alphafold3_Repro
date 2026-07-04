@@ -2,8 +2,8 @@
 
 The real AlphaFold 3 Pairformer alternates triangular pair updates with
 token-pair communication across many learned attention layers. This module
-keeps the same alternating structure -- token-to-pair, pair-to-pair
-(triangle), pair-to-token -- but replaces every learned projection with plain
+keeps the same alternating structure: token-to-pair, pair-to-pair (triangle),
+then pair-to-token. It just replaces every learned projection with plain
 elementwise averaging so it runs with nothing but the standard library.
 
 Vectors are plain tuples of floats; a "batch" is nested tuples of them. This

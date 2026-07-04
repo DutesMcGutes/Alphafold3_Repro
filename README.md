@@ -1,6 +1,6 @@
 # AlphaFold3 Reproduction
 
-This is a from-scratch, educational walkthrough of an AlphaFold 3-style pipeline, written in plain, PyTorch-ready Python. The goal was to actually understand how the pieces fit together — input parsing, featurization, embeddings, a Pairformer-style trunk, a diffusion-style sampler, and mmCIF export — instead of just reading the paper and nodding along.
+This is a from-scratch, educational walkthrough of an AlphaFold 3-style pipeline, written in plain, PyTorch-ready Python. The goal was to actually understand how the pieces fit together: input parsing, featurization, embeddings, a Pairformer-style trunk, a diffusion-style sampler, and mmCIF export, instead of just reading the paper and nodding along.
 
 Right now it's a full but intentionally small vertical slice:
 
@@ -12,7 +12,7 @@ One thing to be upfront about: there are no real AlphaFold 3 weights in here, an
 
 ## Why this exists
 
-Most AF3-adjacent projects fall into one of two camps: official, production-grade inference code, or scattered notebooks that explain one piece in isolation. This tries to sit in between — readable enough to actually learn from, structured enough that you could build on it, and honest about what it can't do yet.
+Most AF3-adjacent projects fall into one of two camps: official, production-grade inference code, or scattered notebooks that explain one piece in isolation. This tries to sit in between: readable enough to actually learn from, structured enough that you could build on it, and honest about what it can't do yet.
 
 ## What's here
 
@@ -43,7 +43,7 @@ That writes `examples/outputs/lysozyme_demo.cif`. To run the tests:
 python -m unittest discover tests
 ```
 
-Everything here runs on the Python standard library — no torch, no numpy, nothing to install first. The package itself is named `alphafold3_reproduction`.
+Everything here runs on the Python standard library. No torch, no numpy, nothing to install first. The package itself is named `alphafold3_reproduction`.
 
 ## Working through the tutorials
 
@@ -64,7 +64,7 @@ All five chapters are done:
 | 04 | Diffusion | Ready |
 | 05 | Inference and export | Ready |
 
-Each chapter has its own README with the real walkthrough — this top-level one is just the map.
+Each chapter has its own README with the real walkthrough; this top-level one is just the map.
 
 ## Example input
 
@@ -87,7 +87,7 @@ Each chapter has its own README with the real walkthrough — this top-level one
 
 ## Weight policy
 
-No model weights live in this repo, and none ever will. If you want to experiment with official AlphaFold 3 weights, get them directly from Google DeepMind and follow their license. Any future compatibility code here will be an adapter only — it won't ship or redistribute weights itself.
+No model weights live in this repo, and none ever will. If you want to experiment with official AlphaFold 3 weights, get them directly from Google DeepMind and follow their license. Any future compatibility code here will be an adapter only; it won't ship or redistribute weights itself.
 
 ## Before you read too much into the output
 

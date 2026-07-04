@@ -16,7 +16,7 @@ class Atom:
 
 
 def target_atoms(count: int = 5) -> Tuple[Atom, ...]:
-    """A tiny stand-in "clean structure" -- points on a spiral."""
+    """A tiny stand-in "clean structure": points on a spiral."""
     import math
 
     atoms = []

@@ -6,7 +6,7 @@ This chapter wires every previous chapter into one end-to-end prediction:
 AF3-style JSON -> tokens/atoms (01) -> embeddings (02) -> trunk representation (03) -> coordinates (04) -> mmCIF (05)
 ```
 
-The trunk representation from Chapter 03 is not yet consumed by the diffusion sampler from Chapter 04 -- that hand-off is the natural next step once a trained model exists. This chapter is about the plumbing: proving the whole pipeline runs shape-correctly from input to output file.
+The trunk representation from Chapter 03 is not yet consumed by the diffusion sampler from Chapter 04. That hand-off is the natural next step once a trained model exists. This chapter is about the plumbing: proving the whole pipeline runs shape-correctly from input to output file.
 
 ## Student Task
 

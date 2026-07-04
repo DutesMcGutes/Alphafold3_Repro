@@ -2,10 +2,10 @@
 
 This chapter turns the tokens from Chapter 01 into fixed-size vectors:
 
-- a deterministic per-amino-acid vocabulary embedding;
-- sinusoidal positional encoding, the same construction used in the original Transformer paper;
-- token embeddings built by combining the two;
-- pair embeddings that encode same-chain relative position.
+- a deterministic per-amino-acid vocabulary embedding
+- sinusoidal positional encoding, the same construction used in the original Transformer paper
+- token embeddings built by combining the two
+- pair embeddings that encode same-chain relative position
 
 There are no learned weights yet: every vector comes from a fixed formula, so the shapes and values are fully reproducible before any training exists.
 

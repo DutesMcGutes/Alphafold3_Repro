@@ -2,9 +2,9 @@
 
 This chapter builds a tiny, dependency-free stand-in for AlphaFold's Pairformer trunk. It keeps the real architectural shape:
 
-- a token-to-pair update that blends each pair vector with its two owning tokens;
-- a triangle update that routes pair (i, j) through every third token k, so evidence can propagate across the whole token graph in one block;
-- a pair-to-token update that folds pair information back into each token.
+- a token-to-pair update that blends each pair vector with its two owning tokens
+- a triangle update that routes pair (i, j) through every third token k, so evidence can propagate across the whole token graph in one block
+- a pair-to-token update that folds pair information back into each token
 
 Every learned projection is replaced with plain elementwise averaging, so the block runs on nothing but the standard library. The point is to see the communication pattern, not to reach AlphaFold-level representations.
 

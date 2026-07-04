@@ -1,6 +1,6 @@
 # Contributing
 
-AlphaFold3 Reproduction is intended to be a readable educational codebase. Contributions should favor clarity, tests, and careful documentation over cleverness.
+This is meant to stay a readable, educational codebase, so contributions should favor clarity, tests, and clear documentation over cleverness.
 
 ## Good First Areas
 
