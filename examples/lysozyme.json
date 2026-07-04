@@ -1,0 +1,15 @@
+{
+  "name": "lysozyme_demo",
+  "sequences": [
+    {
+      "protein": {
+        "id": "A",
+        "sequence": "KVFGRCELAAAMKRHGLDNYRGYSLGNWVCAAKFESNFNTQATNRNTDGSTDYGILQINSR"
+      }
+    }
+  ],
+  "modelSeeds": [1],
+  "dialect": "alphafold3",
+  "version": 1
+}
+

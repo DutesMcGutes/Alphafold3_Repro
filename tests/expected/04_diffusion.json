@@ -1,0 +1,12 @@
+{
+  "atoms": 244,
+  "final_atom_0_rounded": [
+    -0.9594,
+    2.3776,
+    1.09
+  ],
+  "max_error_after_denoising": 0.0,
+  "num_steps": 8,
+  "schedule_first": 4.0,
+  "schedule_last": 0.5
+}

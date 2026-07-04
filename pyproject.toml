@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "alphafold3-reproduction"
+version = "0.1.0"
+description = "Educational AlphaFold 3-style biomolecular structure prediction scaffold."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "AlphaFold3 Reproduction contributors" }]
+dependencies = []
+
+[project.optional-dependencies]
+ml = ["torch>=2.2"]
+viz = ["py3Dmol>=2.0"]
+dev = ["pytest>=8.0", "ruff>=0.5"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"

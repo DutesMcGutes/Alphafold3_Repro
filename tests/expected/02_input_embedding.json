@@ -1,0 +1,27 @@
+{
+  "embed_dim": 8,
+  "first_token_embedding_rounded": [
+    1.2689,
+    -0.2325,
+    1.0697,
+    0.0141,
+    0.8138,
+    0.5275,
+    0.0514,
+    1.3812
+  ],
+  "pair_cols": 61,
+  "pair_rows": 61,
+  "self_pair_embedding_rounded": [
+    0.0,
+    1.0,
+    0.0,
+    1.0,
+    0.0,
+    1.0,
+    0.0,
+    1.0
+  ],
+  "token_embedding_len": 8,
+  "tokens": 61
+}

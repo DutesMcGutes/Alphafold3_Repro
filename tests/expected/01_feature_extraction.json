@@ -1,0 +1,10 @@
+{
+  "atoms": 244,
+  "chains": 1,
+  "first_atom": "N",
+  "first_token": "K",
+  "name": "lysozyme_demo",
+  "pair_cols": 61,
+  "pair_rows": 61,
+  "tokens": 61
+}
