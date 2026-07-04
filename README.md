@@ -121,7 +121,3 @@ See [docs/model-card.md](docs/model-card.md) and [docs/limitations.md](docs/limi
 ## Sources and Inspiration
 
 - Google DeepMind AlphaFold 3 inference pipeline: https://github.com/google-deepmind/alphafold3
-- Kilian Mandon's AlphaFold3 PyTorch implementation: https://github.com/kilianmandon/alphafold3-pytorch
-- Kilian Mandon's AlphaFold3 Decoded tutorials: https://github.com/kilianmandon/alphafold3-decoded
-- Protenix: https://github.com/bytedance/Protenix
-- Boltz: https://github.com/jwohlwend/boltz
